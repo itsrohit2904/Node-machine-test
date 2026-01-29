@@ -1,0 +1,138 @@
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+  .navbar {
+    background: #343a40;
+    padding: 1em 2em;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .navbar a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 1.5em;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .navbar a:hover {
+    color: #ffc107;
+  }
+  .container {
+    max-width: 800px;
+    margin: 2em auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 2em;
+  }
+  h2 {
+    margin-top: 0;
+    color: #343a40;
+    letter-spacing: 1px;
+  }
+  .add-btn {
+    display: inline-block;
+    background: #28a745;
+    color: #fff;
+    padding: 0.5em 1.2em;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-bottom: 1em;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .add-btn:hover {
+    background: #218838;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5em;
+  }
+  th, td {
+    padding: 0.75em 1em;
+    border-bottom: 1px solid #dee2e6;
+    text-align: left;
+  }
+  th {
+    background: #f1f3f4;
+    color: #495057;
+    font-weight: 600;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  .action-links a {
+    color: #007bff;
+    text-decoration: none;
+    margin-right: 0.7em;
+    transition: color 0.2s;
+  }
+  .action-links a:hover {
+    color: #0056b3;
+  }
+  .pagination {
+    text-align: center;
+    margin-top: 1em;
+  }
+  .pagination a {
+    display: inline-block;
+    margin: 0 0.3em;
+    padding: 0.4em 0.9em;
+    background: #e9ecef;
+    color: #343a40;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  .pagination a:hover {
+    background: #343a40;
+    color: #fff;
+  }
+</style>
+
+<div class="navbar">
+  <div>
+    <a href="/">Home</a>
+    <a href="/categories">Categories</a>
+    <a href="/products">Products</a>
+  </div>
+  <span>Inventory System</span>
+</div>
+
+<div class="container">
+  <h2>Category Master</h2>
+  <a class="add-btn" href="/categories/add">+ Add Category</a>
+  <table>
+    <tr>
+      <th>Category ID</th>
+      <th>Category Name</th>
+      <th>Action</th>
+    </tr>
+    <% categories.forEach(c => { %>
+    <tr>
+      <td><%= c.id %></td>
+      <td><%= c.name %></td>
+      <td class="action-links">
+        <a href="/categories/edit/<%= c.id %>">Edit</a>
+        <a href="/categories/delete/<%= c.id %>" style="color:#dc3545;">Delete</a>
+      </td>
+    </tr>
+    <% }) %>
+  </table>
+  <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+    <div class="pagination">
+      <% for(let i = 1; i <= totalPages; i++) { %>
+        <a href="/categories?page=<%= i %>"><%= i %></a>
+      <% } %>
+    </div>
+  <% } %>
+</div>
